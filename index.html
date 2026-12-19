@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自我修炼 · 解剖功能</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+  .anatomy-panel { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin-top: 24px; }
+  .anatomy-controls { display: flex; gap: 10px; margin: 12px 0; }
+  select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
+  button { background: #2563eb; color: #fff; border: none; }
+  button:hover { background: #1d4ed8; }
+  #anatomyResult ul { line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<h1>自我修炼</h1>
+<p>点击下方按钮，对当前内容进行「解剖分析」。</p>
+
+<div class="anatomy-panel">
+  <h3>解剖分析</h3>
+  <div class="anatomy-controls">
+    <select id="anatomyMode">
+      <option value="细胞">细胞解剖</option>
+      <option value="组织">组织解剖</option>
+      <option value="器官">器官解剖</option>
+      <option value="系统">系统解剖</option>
+    </select>
+    <button id="anatomyToggle">开始解剖</button>
+  </div>
+  <div id="anatomyResult"></div>
+</div>
+
+<script>
+const AnatomyFeature = {
+  config: { modes: ['细胞', '组织', '器官', '系统'] },
+
+  init() {
+    this.bindEvents();
+  },
+
+  bindEvents() {
+    document.getElementById('anatomyToggle')
+      .addEventListener('click', () => this.analyze());
+  },
+
+  analyze() {
+    const mode = document.getElementById('anatomyMode').value;
+    const resultEl = document.getElementById('anatomyResult');
+
+    // 这里替换成你真正的解剖逻辑
+    const parts = {
+      '细胞': ['细胞膜', '细胞质', '细胞核', '线粒体'],
+      '组织': ['上皮组织', '结缔组织', '肌肉组织', '神经组织'],
+      '器官': ['心', '肝', '肺', '肾'],
+      '系统': ['循环系统', '呼吸系统', '消化系统', '神经系统']
+    }[mode] || [];
+
+    resultEl.innerHTML = `
+      <div class="anatomy-result">
+        <h4>${mode}解剖结果</h4>
+        <ul>${parts.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+    `;
+  }
+};
+
+AnatomyFeature.init();
+</script>
+</body>
+</html>
